@@ -1,28 +1,61 @@
-# Schedule Express
+# 待办事项管理应用 (Schedule Express)
 
-一款轻便的待办事项和日程管理应用，基于 Tauri 框架和 Vue 3 开发。
+一个功能完整的待办事项管理应用，使用 React + TypeScript + Tailwind CSS 构建。
 
 ## 功能特性
 
-- **待办事项管理**：添加、编辑、删除待办事项，设置优先级和截止日期
-- **日历视图**：查看月度日历，添加和管理日程事件
-- **提醒功能**：设置定时提醒，支持重复提醒
-- **备忘录**：创建和管理各种类型的备忘录
-- **简洁界面**：现代化的 UI 设计，操作便捷
+### 基本功能
+- ✅ 添加任务（标题、描述）
+- ✅ 编辑任务
+- ✅ 标记任务完成/未完成
+- ✅ 删除任务
+
+### 优化功能
+- ✅ 为任务添加分类标签
+- ✅ 按完成状态筛选任务（全部/进行中/已完成）
+- ✅ 本地持久化存储（localStorage）
+- ✅ 响应式布局，适配移动端
+- ✅ 任务统计信息（总任务数、进行中、已完成）
+- ✅ 优雅的动画效果和交互体验
 
 ## 技术栈
 
-- **前端**：Vue 3 + TypeScript + Vite
-- **后端**：Tauri 框架
-- **存储**：LocalStorage
+- **框架**: React 18
+- **语言**: TypeScript
+- **构建工具**: Vite
+- **样式**: Tailwind CSS
+- **状态管理**: Zustand
+- **图标**: lucide-react
+- **代码规范**: ESLint + Prettier
 
-## 安装和运行
+## 项目结构
 
-### 环境要求
+```
+.
+├── src/
+│   ├── components/          # React 组件
+│   │   ├── TaskForm.tsx     # 任务表单组件
+│   │   ├── TaskList.tsx     # 任务列表组件
+│   │   ├── TaskItem.tsx     # 任务项组件
+│   │   ├── TaskEditForm.tsx # 任务编辑表单组件
+│   │   ├── Filter.tsx       # 筛选器组件
+│   │   └── Stats.tsx        # 统计信息组件
+│   ├── store/               # 状态管理
+│   │   └── taskStore.ts     # Zustand store
+│   ├── types/               # TypeScript 类型定义
+│   │   └── task.ts          # 任务类型定义
+│   ├── styles/              # 样式文件
+│   │   └── globals.css      # 全局样式
+│   ├── App.tsx              # 主应用组件
+│   └── main.tsx             # 应用入口
+├── index.html               # HTML 模板
+├── package.json             # 项目依赖
+├── tsconfig.json            # TypeScript 配置
+├── vite.config.ts           # Vite 配置
+└── tailwind.config.js       # Tailwind CSS 配置
+```
 
-- Node.js >= 16.0.0
-- Rust >= 1.70.0
-- Tauri CLI >= 1.5.0
+## 快速开始
 
 ### 安装依赖
 
@@ -30,68 +63,39 @@
 npm install
 ```
 
-### 开发模式
+### 启动开发服务器
 
 ```bash
-npm run tauri dev
+npm run dev
 ```
+
+应用将在 `http://localhost:3000` 启动。
 
 ### 构建生产版本
 
 ```bash
-npm run tauri build
+npm run build
 ```
 
-## 项目结构
+### 预览生产版本
 
-```
-.
-├── src/
-│   ├── components/          # Vue 组件
-│   │   ├── TodoList.vue    # 待办事项组件
-│   │   ├── Calendar.vue    # 日历组件
-│   │   ├── Reminders.vue   # 提醒组件
-│   │   └── Notes.vue       # 备忘录组件
-│   ├── App.vue             # 根组件
-│   ├── main.ts             # 入口文件
-│   └── style.css           # 全局样式
-├── index.html              # HTML 模板
-├── vite.config.ts          # Vite 配置
-├── tsconfig.json           # TypeScript 配置
-├── tauri.conf.json         # Tauri 配置
-└── package.json            # 项目依赖
+```bash
+npm run preview
 ```
 
-## 功能说明
+## 使用说明
 
-### 待办事项
+1. **添加任务**: 在任务表单中输入标题、描述（可选）和分类标签（可选），点击"添加任务"按钮。
+2. **编辑任务**: 点击任务项右侧的编辑图标，修改任务信息后点击"保存"。
+3. **标记完成**: 点击任务项左侧的圆形复选框。
+4. **删除任务**: 点击任务项右侧的删除图标。
+5. **筛选任务**: 使用顶部的筛选按钮选择显示全部任务、进行中任务或已完成任务。
+6. **查看统计**: 在任务列表上方查看总任务数、进行中任务数和已完成任务数。
 
-- 添加新的待办事项，设置标题、描述、截止日期和优先级
-- 标记待办事项为已完成或未完成
-- 根据优先级显示不同的颜色标识
-- 支持删除待办事项
+## 数据持久化
 
-### 日历
+应用使用 localStorage 存储任务数据，刷新页面后数据不会丢失。
 
-- 查看月度日历视图
-- 点击日期查看当天的事件
-- 添加、编辑和删除事件
-- 支持不同类型的事件（会议、任务、提醒、其他）
+## 响应式设计
 
-### 提醒
-
-- 设置定时提醒
-- 支持重复提醒（每天、每周、每月、每年）
-- 可以开启或关闭提醒
-- 提醒会以系统通知的形式弹出
-
-### 备忘录
-
-- 创建不同类别的备忘录（工作、个人、购物、学习、其他）
-- 查看备忘录详情
-- 编辑和删除备忘录
-- 根据类别显示不同的颜色标识
-
-## 许可证
-
-MIT
+应用支持移动端、平板和桌面端，在不同屏幕尺寸下都能提供良好的用户体验。
